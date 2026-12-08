@@ -28,6 +28,7 @@ export type Database = {
           practitioner_id: string
           school_id: string
         }
+        ComputedFields: never
         Insert: {
           belt: string
           created_at?: string | null
@@ -97,6 +98,7 @@ export type Database = {
           target_type: string | null
           user_agent: string | null
         }
+        ComputedFields: never
         Insert: {
           action: string
           admin_id: string
@@ -132,6 +134,7 @@ export type Database = {
           status: string
           subject: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           email: string
@@ -167,6 +170,7 @@ export type Database = {
           status: string
           type: string
         }
+        ComputedFields: never
         Insert: {
           achievement_id?: string | null
           amount: number
@@ -215,6 +219,7 @@ export type Database = {
           school_id: string
           updated_at: string | null
         }
+        ComputedFields: never
         Insert: {
           balance?: number
           id?: string
@@ -254,6 +259,7 @@ export type Database = {
           subject: string
           to_address: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           error_message?: string | null
@@ -283,6 +289,7 @@ export type Database = {
           school_id: string
           updated_at: string | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string | null
           graduation?: string
@@ -327,6 +334,7 @@ export type Database = {
           processed: boolean
           signature_valid: boolean
         }
+        ComputedFields: never
         Insert: {
           body?: Json | null
           created_at?: string
@@ -360,6 +368,7 @@ export type Database = {
           title: string
           type: string
         }
+        ComputedFields: never
         Insert: {
           body: string
           created_at?: string
@@ -415,6 +424,7 @@ export type Database = {
           school_id: string
           updated_at: string | null
         }
+        ComputedFields: never
         Insert: {
           birth_date?: string | null
           cpf?: string | null
@@ -477,6 +487,7 @@ export type Database = {
           metadata: Json | null
           school_id: string
         }
+        ComputedFields: never
         Insert: {
           action: string
           created_at?: string
@@ -531,6 +542,7 @@ export type Database = {
           suspended_reason: string | null
           updated_at: string | null
         }
+        ComputedFields: never
         Insert: {
           city?: string | null
           created_at?: string | null
@@ -575,6 +587,7 @@ export type Database = {
           read_by_recipient: boolean
           ticket_id: string
         }
+        ComputedFields: never
         Insert: {
           author_id: string
           author_type: string
@@ -617,6 +630,7 @@ export type Database = {
           subject: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           category?: string
           closed_at?: string | null
@@ -660,6 +674,7 @@ export type Database = {
           practitioner_id: string | null
           school_id: string | null
         }
+        ComputedFields: never
         Insert: {
           belt?: string | null
           created_at?: string | null
@@ -723,6 +738,7 @@ export type Database = {
           name: string | null
           school_id: string | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string | null
           graduation?: string | null
@@ -769,6 +785,7 @@ export type Database = {
           school_name: string | null
           updated_at: string | null
         }
+        ComputedFields: never
         Relationships: [
           {
             foreignKeyName: "practitioners_school_id_fkey"
@@ -796,6 +813,7 @@ export type Database = {
           name: string | null
           state: string | null
         }
+        ComputedFields: never
         Insert: {
           city?: string | null
           created_at?: string | null
@@ -830,12 +848,15 @@ export type Database = {
         }[]
       }
       admin_audit_log_actions: {
-        Args: never
+        Args: Record<PropertyKey, never>
         Returns: {
           action: string
         }[]
       }
-      admin_awaiting_admin_count: { Args: never; Returns: number }
+      admin_awaiting_admin_count: {
+        Args: Record<PropertyKey, never>
+        Returns: number
+      }
       admin_finance_overview: {
         Args: { p_end: string; p_start: string }
         Returns: Json
@@ -849,7 +870,7 @@ export type Database = {
           tx_count: number
         }[]
       }
-      admin_get_overview: { Args: never; Returns: Json }
+      admin_get_overview: { Args: Record<PropertyKey, never>; Returns: Json }
       admin_get_practitioner: {
         Args: { p_practitioner_id: string }
         Returns: Json
@@ -860,7 +881,7 @@ export type Database = {
         Returns: undefined
       }
       admin_growth_monthly: {
-        Args: never
+        Args: Record<PropertyKey, never>
         Returns: {
           month: string
           practitioners_count: number
@@ -1004,7 +1025,10 @@ export type Database = {
         }
         Returns: undefined
       }
-      admin_open_tickets_count: { Args: never; Returns: number }
+      admin_open_tickets_count: {
+        Args: Record<PropertyKey, never>
+        Returns: number
+      }
       admin_practitioner_achievements: {
         Args: { p_practitioner_id: string }
         Returns: {
@@ -1025,7 +1049,7 @@ export type Database = {
         Returns: undefined
       }
       admin_recent_schools: {
-        Args: never
+        Args: Record<PropertyKey, never>
         Returns: {
           city: string
           created_at: string
@@ -1040,7 +1064,7 @@ export type Database = {
         Returns: undefined
       }
       admin_revenue_monthly: {
-        Args: never
+        Args: Record<PropertyKey, never>
         Returns: {
           month: string
           revenue: number
@@ -1116,7 +1140,7 @@ export type Database = {
         Returns: undefined
       }
       admin_zero_balance_schools: {
-        Args: never
+        Args: Record<PropertyKey, never>
         Returns: {
           balance: number
           email: string
@@ -1135,15 +1159,24 @@ export type Database = {
         }
         Returns: string
       }
-      generate_fp_id: { Args: never; Returns: string }
-      get_admin_recipient_id: { Args: never; Returns: string }
+      generate_fp_id: { Args: Record<PropertyKey, never>; Returns: string }
+      get_admin_recipient_id: {
+        Args: Record<PropertyKey, never>
+        Returns: string
+      }
       is_admin: { Args: { _user_id: string }; Returns: boolean }
       mark_messages_read: {
         Args: { p_role: string; p_ticket_id: string }
         Returns: undefined
       }
-      school_stale_tickets_count: { Args: never; Returns: number }
-      school_unread_messages_count: { Args: never; Returns: number }
+      school_stale_tickets_count: {
+        Args: Record<PropertyKey, never>
+        Returns: number
+      }
+      school_unread_messages_count: {
+        Args: Record<PropertyKey, never>
+        Returns: number
+      }
     }
     Enums: {
       [_ in never]: never
@@ -1162,12 +1195,12 @@ export type Tables<
   DefaultSchemaTableNameOrOptions extends
     | keyof (DefaultSchema["Tables"] & DefaultSchema["Views"])
     | { schema: keyof DatabaseWithoutInternals },
-  TableName extends DefaultSchemaTableNameOrOptions extends {
+  TableName extends (DefaultSchemaTableNameOrOptions extends {
     schema: keyof DatabaseWithoutInternals
   }
     ? keyof (DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions["schema"]]["Tables"] &
         DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions["schema"]]["Views"])
-    : never = never,
+    : never) = never,
 > = DefaultSchemaTableNameOrOptions extends {
   schema: keyof DatabaseWithoutInternals
 }
@@ -1191,11 +1224,11 @@ export type TablesInsert<
   DefaultSchemaTableNameOrOptions extends
     | keyof DefaultSchema["Tables"]
     | { schema: keyof DatabaseWithoutInternals },
-  TableName extends DefaultSchemaTableNameOrOptions extends {
+  TableName extends (DefaultSchemaTableNameOrOptions extends {
     schema: keyof DatabaseWithoutInternals
   }
     ? keyof DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions["schema"]]["Tables"]
-    : never = never,
+    : never) = never,
 > = DefaultSchemaTableNameOrOptions extends {
   schema: keyof DatabaseWithoutInternals
 }
@@ -1216,11 +1249,11 @@ export type TablesUpdate<
   DefaultSchemaTableNameOrOptions extends
     | keyof DefaultSchema["Tables"]
     | { schema: keyof DatabaseWithoutInternals },
-  TableName extends DefaultSchemaTableNameOrOptions extends {
+  TableName extends (DefaultSchemaTableNameOrOptions extends {
     schema: keyof DatabaseWithoutInternals
   }
     ? keyof DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions["schema"]]["Tables"]
-    : never = never,
+    : never) = never,
 > = DefaultSchemaTableNameOrOptions extends {
   schema: keyof DatabaseWithoutInternals
 }
@@ -1241,11 +1274,11 @@ export type Enums<
   DefaultSchemaEnumNameOrOptions extends
     | keyof DefaultSchema["Enums"]
     | { schema: keyof DatabaseWithoutInternals },
-  EnumName extends DefaultSchemaEnumNameOrOptions extends {
+  EnumName extends (DefaultSchemaEnumNameOrOptions extends {
     schema: keyof DatabaseWithoutInternals
   }
     ? keyof DatabaseWithoutInternals[DefaultSchemaEnumNameOrOptions["schema"]]["Enums"]
-    : never = never,
+    : never) = never,
 > = DefaultSchemaEnumNameOrOptions extends {
   schema: keyof DatabaseWithoutInternals
 }
@@ -1258,11 +1291,11 @@ export type CompositeTypes<
   PublicCompositeTypeNameOrOptions extends
     | keyof DefaultSchema["CompositeTypes"]
     | { schema: keyof DatabaseWithoutInternals },
-  CompositeTypeName extends PublicCompositeTypeNameOrOptions extends {
+  CompositeTypeName extends (PublicCompositeTypeNameOrOptions extends {
     schema: keyof DatabaseWithoutInternals
   }
     ? keyof DatabaseWithoutInternals[PublicCompositeTypeNameOrOptions["schema"]]["CompositeTypes"]
-    : never = never,
+    : never) = never,
 > = PublicCompositeTypeNameOrOptions extends {
   schema: keyof DatabaseWithoutInternals
 }
